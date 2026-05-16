@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern School Website</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f8ff;
+color:#333;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+padding:15px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.logo{
+color:white;
+font-size:28px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-size:18px;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#00bfff;
+}
+
+.menu{
+display:none;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+color:white;
+padding:20px;
+}
+
+.hero-content h1{
+font-size:60px;
+margin-bottom:20px;
+animation:fadeIn 2s;
+}
+
+.hero-content p{
+font-size:22px;
+margin-bottom:25px;
+}
+
+.hero-content button{
+padding:14px 35px;
+border:none;
+background:#00bfff;
+color:white;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.hero-content button:hover{
+background:#009acd;
+transform:scale(1.05);
+}
+
+section{
+padding:100px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+color:#003366;
+}
+
+.about{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.courses{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.course-card{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.4s;
+}
+
+.course-card:hover{
+transform:scale(1.05);
+}
+
+.course-card h3{
+margin:15px 0;
+}
+
+.course-card button{
+padding:10px 20px;
+border:none;
+background:#003366;
+color:white;
+border-radius:25px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.contact-form{
+max-width:600px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+.contact-form button{
+width:100%;
+padding:15px;
+border:none;
+background:#00bfff;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+footer{
+background:#003366;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:50px;
+}
+
+#topBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#00bfff;
+color:white;
+border:none;
+padding:15px;
+border-radius:50%;
+cursor:pointer;
+display:none;
+}
+
+.dark-mode{
+background:#111;
+color:white;
+}
+
+.dark-mode .card,
+.dark-mode .course-card,
+.dark-mode .contact-form{
+background:#222;
+color:white;
+}
+
+.toggle-btn{
+background:#00bfff;
+border:none;
+padding:10px 15px;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+
+nav ul{
+display:none;
+flex-direction:column;
+background:#003366;
+position:absolute;
+top:70px;
+right:0;
+width:200px;
+padding:20px;
+}
+
+nav ul.show{
+display:flex;
+}
+
+.menu{
+display:block;
+}
+
+.hero-content h1{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🎓 Smart School</div>
+
+<nav>
+<ul id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#courses">Courses</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<button class="toggle-btn" onclick="toggleMode()">Dark Mode</button>
+
+<div class="menu" onclick="toggleMenu()">☰</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1 id="typing"></h1>
+
+<p>Best Place To Learn And Grow</p>
+
+<button onclick="welcomeMsg()">Explore Now</button>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">About Us</h2>
+
+<div class="about">
+
+<div class="card">
+<h3>Our Mission</h3>
+<p>We provide quality education with modern teaching methods and practical learning.</p>
+</div>
+
+<div class="card">
+<h3>Our Vision</h3>
+<p>To build successful students with creativity, innovation, and leadership skills.</p>
+</div>
+
+<div class="card">
+<h3>Why Choose Us?</h3>
+<p>Experienced teachers, smart classrooms, practical learning, and excellent results.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="courses">
+
+<h2 class="section-title">Our Courses</h2>
+
+<div class="courses">
+
+<div class="course-card">
+<h3>💻 Computer Science</h3>
+<p>Learn coding, programming, and software development.</p>
+<button>Learn More</button>
+</div>
+
+<div class="course-card">
+<h3>🧪 Science</h3>
+<p>Explore physics, chemistry, and biology with experiments.</p>
+<button>Learn More</button>
+</div>
+
+<div class="course-card">
+<h3>📘 Mathematics</h3>
+<p>Master algebra, geometry, and problem-solving skills.</p>
+<button>Learn More</button>
+</div>
+
+<div class="course-card">
+<h3>🎨 Arts</h3>
+<p>Develop creativity through drawing, painting, and music.</p>
+<button>Learn More</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<h2 class="section-title">Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<div class="contact-form">
+
+<input type="text" id="name" placeholder="Enter Your Name">
+
+<input type="email" id="email" placeholder="Enter Your Email">
+
+<textarea id="message" rows="5" placeholder="Enter Message"></textarea>
+
+<button onclick="validateForm()">Send Message</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Smart School | All Rights Reserved</p>
+
+<p>📍 India | 📞 +91 9876543210</p>
+
+</footer>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+
+function welcomeMsg(){
+alert("Welcome To Our School Website!");
+}
+
+function validateForm(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let message=document.getElementById("message").value;
+
+if(name=="" || email=="" || message==""){
+alert("Please Fill All Fields");
+return;
+}
+
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(!email.match(emailPattern)){
+alert("Enter Valid Email");
+return;
+}
+
+alert("Form Submitted Successfully!");
+
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("message").value="";
+
+}
+
+window.onscroll=function(){
+scrollFunction();
+};
+
+function scrollFunction(){
+
+let btn=document.getElementById("topBtn");
+
+if(document.body.scrollTop>300 || document.documentElement.scrollTop>300){
+btn.style.display="block";
+}
+else{
+btn.style.display="none";
+}
+
+}
+
+function topFunction(){
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+}
+
+function toggleMode(){
+document.body.classList.toggle("dark-mode");
+}
+
+let text="Welcome To Smart School";
+let i=0;
+
+function typingEffect(){
+
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typingEffect,100);
+}
+
+}
+
+typingEffect();
+
+</script>
+
+</body>
+</html>
